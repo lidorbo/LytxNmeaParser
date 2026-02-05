@@ -9,9 +9,13 @@
 class NmeaParser 
 {
 public:
-    NmeaParser(); 
-private:
+    NmeaParser(const std::string& filePath); 
 
+private:
+    void ReadNmeaTextFileToVector(const std::string&  filePath);
+    bool ValidateChecksum(const std::string& line);
+
+    std::vector<std::string> m_linesVec;
 };
 
 #endif
