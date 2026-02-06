@@ -26,11 +26,7 @@ void NmeaParser::ReadNmeaTextFileToVector(const std::string&  filePath)
         // Remove trailing carriage return (\r) to ensure cross-platform compatibility.
         // This prevents checksum validation failures when processing Windows-style CRLF files on Linux.
         //if (line.back() == '\r') line.pop_back();
-
-        // Filter for $GPRMC sentences only, as they contain the essential recommended 
-        // minimum navigation data (Lat/Lon, Speed, and Status)
-        if (line.find("$GPRMC") == std::string::npos) continue;
-
+        
         if (ValidateChecksum(line) == false){
             std::cout << "Invalid Checksum at: " << line << std::endl;
             continue;
