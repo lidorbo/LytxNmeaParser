@@ -2,6 +2,10 @@
 #include <iomanip>
 #include "nmea_parser.h"
 
+/************************************************* 
+ Useing https://nmeagen.org/ to create NMEA file
+**************************************************/
+
 int main(int argc, char* argv[]) 
 {
     std::string filePath;
