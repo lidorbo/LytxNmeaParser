@@ -14,7 +14,7 @@ else
 endif
 
 # Project Structure
-SRCS = src/main.cpp src/nmea_parser.cpp src/NmeaUtils.cpp
+SRCS = src/main.cpp src/nmea_parser.cpp src/nmea_utils.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 # Rules

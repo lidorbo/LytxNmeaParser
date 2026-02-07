@@ -5,7 +5,7 @@
 #include <vector>
 #include <map>
 #include <functional>
-//#include "gpsd.h"
+#include "gpsd.h"
 
 class NmeaParser 
 {
@@ -21,11 +21,13 @@ private:
     bool HandleGGASentence(const std::string& sentence);
     void ProcessAllLines();
     bool IsDuplicate(double lat, double lon);
+    void AddValidNmeaToVec(const double lat, const double lon, const double speed = 0.0);
 
     //Members
     std::vector<std::string> m_linesVec;
     using HandlerFunc = std::function<bool(const std::string&)>;
     std::map<std::string, HandlerFunc> m_handlers;
+    std::vector<gps_fix_t> m_validNmeaVec;
     double m_lastLat = 0.0;
     double m_lastLon = 0.0;
     bool m_hasLastPoint = false;

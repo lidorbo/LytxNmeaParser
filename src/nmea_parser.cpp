@@ -4,6 +4,7 @@
 #include <sstream>
 #include <cmath>
 #include <iostream>
+#include <cstring>  
 
 NmeaParser::NmeaParser(const std::string&  filePath) 
 {
@@ -27,7 +28,7 @@ void NmeaParser::ReadNmeaTextFileToVector(const std::string&  filePath)
 
         // Remove trailing carriage return (\r) to ensure cross-platform compatibility.
         // This prevents checksum validation failures when processing Windows-style CRLF files on Linux.
-        //if (line.back() == '\r') line.pop_back();
+        if (line.back() == '\r') line.pop_back();
 
         if (ValidateChecksum(line) == false){
             std::cout << "Invalid Checksum at: " << line << std::endl;
@@ -105,11 +106,12 @@ bool NmeaParser::HandleRMCSentence(const std::string& sentence) {
 
         // 4. Extract Speed (Field 7 is in Knots, convert to km/h)
         double speedKnots = std::stod(tokens[7]);
-        double speedKmh = speedKnots * 1.852;
+       // double speedKmh = speedKnots * 1.852; Optoinal ?
 
-        std::cout << "[RMC] Lat: " << lat << ", Lon: " << lon 
-                  << ", Speed: " << speedKmh << " km/h" << std::endl;
+       /* std::cout << "[RMC] Lat: " << lat << ", Lon: " << lon 
+                  << ", Speed: " << speedKmh << " km/h" << std::endl;*/
 
+        AddValidNmeaToVec(lat, lon, speedKnots);
         return true;
     } catch (const std::exception& e) {
         // Safe guard against malformed numeric strings
@@ -141,12 +143,10 @@ bool NmeaParser::HandleGGASentence(const std::string& sentence) {
             return false; 
         }
 
-        // 3. Extract Altitude (Field 9 is in meters)
-        double altitude = std::stod(tokens[9]);
+       /*std::cout << "[GGA] Lat: " << lat << ", Lon: " << lon 
+                  << ", Altitude: " << altitude << " m" << std::endl;*/ 
 
-        std::cout << "[GGA] Lat: " << lat << ", Lon: " << lon 
-                  << ", Altitude: " << altitude << " m" << std::endl;
-
+        AddValidNmeaToVec(lat, lon);
         return true;
     } catch (const std::exception& e) {
         return false;
@@ -202,7 +202,24 @@ void NmeaParser::ProcessAllLines() {
             // std::cout << "Skipping unknown sentence type: " << type << std::endl;
         }
     }
+    
+    for(auto n : m_validNmeaVec)
+    {
+        std::cout << "m_validNmeaVec = " << n.latitude << " " << n.longitude << " " << n.speed << std::endl;
+    }
 
     std::cout << "--------------------------------" << std::endl;
     std::cout << "Processing completed." << std::endl;
+}
+
+void NmeaParser::AddValidNmeaToVec(const double lat, const double lon, const double speed)
+{
+   gps_fix_t nmeaData;
+   std::memset(&nmeaData, 0, sizeof(nmeaData));
+
+   nmeaData.latitude = lat;
+   nmeaData.longitude = lon;
+   nmeaData.speed = speed;
+
+   m_validNmeaVec.push_back(nmeaData);
 }
