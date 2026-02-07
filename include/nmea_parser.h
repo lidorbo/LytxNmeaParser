@@ -22,7 +22,8 @@ private:
     void ProcessAllLines();
     bool IsDuplicate(double lat, double lon);
     void AddValidNmeaToVec(const double lat, const double lon, const double speed = 0.0);
-
+    void PrintGoogleUrls();
+    
     //Members
     std::vector<std::string> m_linesVec;
     using HandlerFunc = std::function<bool(const std::string&)>;

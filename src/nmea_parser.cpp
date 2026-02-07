@@ -31,7 +31,7 @@ void NmeaParser::ReadNmeaTextFileToVector(const std::string&  filePath)
         if (line.back() == '\r') line.pop_back();
 
         if (ValidateChecksum(line) == false){
-            std::cout << "Invalid Checksum at: " << line << std::endl;
+            NmeaUtils::Log("Invalid Checksum at: " + line + "\n");
             continue;
         }
 
@@ -100,16 +100,13 @@ bool NmeaParser::HandleRMCSentence(const std::string& sentence) {
 
         // Check for duplicate coordinates
         if (IsDuplicate(lat, lon)) {
-            std::cout << "[RMC] Duplicate coordinates detected. Skipping..." << std::endl;
+            NmeaUtils::Log("[RMC] Duplicate coordinates detected. Skipping...");
             return false; 
         }
 
         // 4. Extract Speed (Field 7 is in Knots, convert to km/h)
         double speedKnots = std::stod(tokens[7]);
        // double speedKmh = speedKnots * 1.852; Optoinal ?
-
-       /* std::cout << "[RMC] Lat: " << lat << ", Lon: " << lon 
-                  << ", Speed: " << speedKmh << " km/h" << std::endl;*/
 
         AddValidNmeaToVec(lat, lon, speedKnots);
         return true;
@@ -139,12 +136,9 @@ bool NmeaParser::HandleGGASentence(const std::string& sentence) {
 
         // Check for duplicate coordinates
         if (IsDuplicate(lat, lon)) {
-            std::cout << "[GGA] Duplicate coordinates detected. Skipping..." << std::endl;
+            NmeaUtils::Log("[GGA] Duplicate coordinates detected. Skipping...");
             return false; 
         }
-
-       /*std::cout << "[GGA] Lat: " << lat << ", Lon: " << lon 
-                  << ", Altitude: " << altitude << " m" << std::endl;*/ 
 
         AddValidNmeaToVec(lat, lon);
         return true;
@@ -203,13 +197,12 @@ void NmeaParser::ProcessAllLines() {
         }
     }
     
-    for(auto n : m_validNmeaVec)
-    {
-        std::cout << "m_validNmeaVec = " << n.latitude << " " << n.longitude << " " << n.speed << std::endl;
-    }
+   
+    NmeaUtils::GenerateJsonFile(m_validNmeaVec, "nmeaOutput.txt");
+    PrintGoogleUrls();
 
     std::cout << "--------------------------------" << std::endl;
-    std::cout << "Processing completed." << std::endl;
+    std::cout << "Processing completed." << "Valid NMEA line " << m_validNmeaVec.size() << std::endl;
 }
 
 void NmeaParser::AddValidNmeaToVec(const double lat, const double lon, const double speed)
@@ -222,4 +215,14 @@ void NmeaParser::AddValidNmeaToVec(const double lat, const double lon, const dou
    nmeaData.speed = speed;
 
    m_validNmeaVec.push_back(nmeaData);
+}
+
+void NmeaParser::PrintGoogleUrls()
+{
+    auto allUrls = NmeaUtils::GenerateMapsURL(m_validNmeaVec);
+
+    for(auto url : allUrls)
+    {
+       std::cout << url << std::endl;
+    }
 }
