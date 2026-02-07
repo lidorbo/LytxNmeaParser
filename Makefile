@@ -6,7 +6,6 @@ CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude
 ifeq ($(OS),Windows_NT)
     RM = del /Q
     TARGET = LytxNmeaParser.exe
-    # Use backslashes for object files in clean command if on Windows
     CLEAN_OBJS = src\*.o
 else
     RM = rm -f
@@ -15,7 +14,7 @@ else
 endif
 
 # Project Structure
-SRCS = src/main.cpp src/nmea_parser.cpp
+SRCS = src/main.cpp src/nmea_parser.cpp src/nmea_utils.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 # Rules
@@ -24,6 +23,7 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(OBJS) -o $(TARGET)
 
+# This rule automatically handles the compilation of each .cpp to .o
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 

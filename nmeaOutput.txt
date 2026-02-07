@@ -1,0 +1,244 @@
+{
+  "route": [
+    {
+      "latitude": 32.100577,
+      "longitude": 34.799525,
+      "speed": 59.9
+    },
+    {
+      "latitude": 32.098640,
+      "longitude": 34.800973,
+      "speed": 48.1
+    },
+    {
+      "latitude": 32.100053,
+      "longitude": 34.799328,
+      "speed": 56.8
+    },
+    {
+      "latitude": 32.099557,
+      "longitude": 34.801300,
+      "speed": 61.6
+    },
+    {
+      "latitude": 32.098867,
+      "longitude": 34.800968,
+      "speed": 59.0
+    },
+    {
+      "latitude": 32.098638,
+      "longitude": 34.801103,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.097907,
+      "longitude": 34.799398,
+      "speed": 51.3
+    },
+    {
+      "latitude": 32.099128,
+      "longitude": 34.799362,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.100003,
+      "longitude": 34.800322,
+      "speed": 46.2
+    },
+    {
+      "latitude": 32.099013,
+      "longitude": 34.800790,
+      "speed": 63.8
+    },
+    {
+      "latitude": 32.099798,
+      "longitude": 34.800823,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.098905,
+      "longitude": 34.802332,
+      "speed": 62.7
+    },
+    {
+      "latitude": 32.097937,
+      "longitude": 34.800517,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.099837,
+      "longitude": 34.800755,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.100848,
+      "longitude": 34.801363,
+      "speed": 47.3
+    },
+    {
+      "latitude": 32.099503,
+      "longitude": 34.802712,
+      "speed": 62.2
+    },
+    {
+      "latitude": 32.099077,
+      "longitude": 34.801415,
+      "speed": 59.1
+    },
+    {
+      "latitude": 32.099228,
+      "longitude": 34.802063,
+      "speed": 51.7
+    },
+    {
+      "latitude": 32.099732,
+      "longitude": 34.801312,
+      "speed": 48.9
+    },
+    {
+      "latitude": 32.097822,
+      "longitude": 34.803283,
+      "speed": 60.6
+    },
+    {
+      "latitude": 32.099315,
+      "longitude": 34.804625,
+      "speed": 59.2
+    },
+    {
+      "latitude": 32.097518,
+      "longitude": 34.803503,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.098345,
+      "longitude": 34.802563,
+      "speed": 48.6
+    },
+    {
+      "latitude": 32.099727,
+      "longitude": 34.803347,
+      "speed": 61.2
+    },
+    {
+      "latitude": 32.099103,
+      "longitude": 34.804772,
+      "speed": 47.5
+    },
+    {
+      "latitude": 32.098988,
+      "longitude": 34.803738,
+      "speed": 64.7
+    },
+    {
+      "latitude": 32.099500,
+      "longitude": 34.802152,
+      "speed": 55.3
+    },
+    {
+      "latitude": 32.101075,
+      "longitude": 34.800933,
+      "speed": 63.7
+    },
+    {
+      "latitude": 32.102683,
+      "longitude": 34.800077,
+      "speed": 59.1
+    },
+    {
+      "latitude": 32.103967,
+      "longitude": 34.800953,
+      "speed": 57.3
+    },
+    {
+      "latitude": 32.103878,
+      "longitude": 34.802632,
+      "speed": 60.8
+    },
+    {
+      "latitude": 32.101952,
+      "longitude": 34.803167,
+      "speed": 63.5
+    },
+    {
+      "latitude": 32.103848,
+      "longitude": 34.802047,
+      "speed": 52.7
+    },
+    {
+      "latitude": 32.102025,
+      "longitude": 34.800860,
+      "speed": 56.3
+    },
+    {
+      "latitude": 32.103598,
+      "longitude": 34.801323,
+      "speed": 64.4
+    },
+    {
+      "latitude": 32.102478,
+      "longitude": 34.802667,
+      "speed": 54.1
+    },
+    {
+      "latitude": 32.101957,
+      "longitude": 34.803257,
+      "speed": 52.9
+    },
+    {
+      "latitude": 32.100797,
+      "longitude": 34.803230,
+      "speed": 64.1
+    },
+    {
+      "latitude": 32.100343,
+      "longitude": 34.803390,
+      "speed": 47.6
+    },
+    {
+      "latitude": 32.099178,
+      "longitude": 34.803385,
+      "speed": 43.7
+    },
+    {
+      "latitude": 32.099075,
+      "longitude": 34.803985,
+      "speed": 48.6
+    },
+    {
+      "latitude": 32.100383,
+      "longitude": 34.805358,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.100772,
+      "longitude": 34.804418,
+      "speed": 52.8
+    },
+    {
+      "latitude": 32.099918,
+      "longitude": 34.804233,
+      "speed": 57.5
+    },
+    {
+      "latitude": 32.100682,
+      "longitude": 34.805208,
+      "speed": 62.1
+    },
+    {
+      "latitude": 32.099897,
+      "longitude": 34.806298,
+      "speed": 0.0
+    },
+    {
+      "latitude": 32.098277,
+      "longitude": 34.807735,
+      "speed": 50.0
+    },
+    {
+      "latitude": 32.099425,
+      "longitude": 34.809680,
+      "speed": 54.9
+    }
+  ]
+}
