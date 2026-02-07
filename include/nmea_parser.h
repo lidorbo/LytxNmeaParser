@@ -19,11 +19,16 @@ private:
     void InitHandlerFuncMap();
     bool HandleRMCSentence(const std::string& sentence);
     bool HandleGGASentence(const std::string& sentence);
+    void ProcessAllLines();
+    bool IsDuplicate(double lat, double lon);
 
     //Members
     std::vector<std::string> m_linesVec;
     using HandlerFunc = std::function<bool(const std::string&)>;
     std::map<std::string, HandlerFunc> m_handlers;
+    double m_lastLat = 0.0;
+    double m_lastLon = 0.0;
+    bool m_hasLastPoint = false;
 
     // Supported NMEA sentence identifiers. 
     // Defined as constants to prevent magic strings and ensure compile-time validity.

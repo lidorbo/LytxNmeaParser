@@ -3,7 +3,7 @@
 #include "nmea_parser.h"
 
 /************************************************* 
- Useing https://nmeagen.org/ to create NMEA file
+ Useing Claude to create NMEA file
 **************************************************/
 
 int main(int argc, char* argv[]) 
