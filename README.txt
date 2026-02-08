@@ -28,3 +28,14 @@ C++ NMEA sentence parser designed to extract navigation data (Latitude, Longitud
 To build the project:
 ```bash
 make
+
+### Execution
+The parser supports both default and custom input files:
+Default Mode: Uses the sample file located at data/sample.nmea.
+
+Bash
+./LytxNmeaParser
+
+Custom Path Mode: Pass a specific path to any NMEA text file as a command-line argument:
+Bash
+./LytxNmeaParser path/to/your_file.nmea
